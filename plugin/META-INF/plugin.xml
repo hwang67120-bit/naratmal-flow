@@ -1,0 +1,73 @@
+<idea-plugin>
+  <id>dev.naratmal.flow.training</id>
+  <name>Naratmal</name>
+  <version>1.0.1</version>
+  <vendor>Naratmal</vendor>
+  <idea-version since-build="263" until-build="263.*"/>
+  <depends>com.intellij.modules.python</depends>
+  <description><![CDATA[Learn programming in Korean by turning a short scenario into runnable Python-backed code.
+    <p>Create an empty .han file and use the editor context menu to plan inputs, processing and outputs. Practice with hints, fill in missing expressions, compare with Python and trace execution step by step.</p>
+    <p>Requires a local Python 3.11+ interpreter. The .han runtime ships with the extension. Install naratmal-flow separately for standalone Python scripts. Run only trusted code. Learning progress is stored locally.</p>
+    <p>한글 시나리오와 답변으로 함수별 뼈대를 만들고, 빈칸 검사, 코드 비교, 자동 테스트, 실시간 흐름도와 네 단계 학습을 지원합니다. 한글 파일 실행기가 포함되어 있습니다.</p>]]></description>
+  <change-notes>Bundled the Korean runtime and exercise checkers so they update together with Naratmal.</change-notes>
+  <extensions defaultExtensionNs="com.intellij">
+    <editorFactoryListener implementation="dev.naratmal.HangulPopup"/>
+    <fileType name="Naratmal" language="Naratmal" implementationClass="dev.naratmal.Han$FileKind" fieldName="INSTANCE" extensions="han"/>
+    <lang.parserDefinition language="Naratmal" implementationClass="dev.naratmal.Han$Parser"/>
+    <annotator language="Naratmal" implementationClass="dev.naratmal.SyntaxAnnotator"/>
+    <lang.syntaxHighlighterFactory language="Naratmal" implementationClass="dev.naratmal.Han$Colors"/>
+    <completion.contributor language="Naratmal" implementationClass="dev.naratmal.Han$Complete" order="first"/>
+    <lang.commenter language="Naratmal" implementationClass="dev.naratmal.Han$Comments"/>
+  </extensions>
+  <actions>
+    <action id="Naratmal.Learning" class="dev.naratmal.Learning" text="나랏말 단계별 학습 모드">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.AutoTests" class="dev.naratmal.CheckAnswers$AutoTests" text="나랏말 자동 테스트 만들기">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.ScenarioReview" class="dev.naratmal.CheckAnswers$ScenarioReview" text="나랏말 시나리오와 작성 코드 비교">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.CheckAnswers" class="dev.naratmal.CheckAnswers" text="나랏말 빈칸 검사 및 피드백">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.NextGap" class="dev.naratmal.NextGap" text="나랏말 다음 빈칸">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Run" class="dev.naratmal.RunHan" text="나랏말 실행">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <keyboard-shortcut keymap="$default" first-keystroke="control alt F10"/>
+    </action>
+    <action id="Naratmal.Trace" class="dev.naratmal.RunHan$Trace" text="나랏말 흐름 보기">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Start" class="dev.naratmal.Start" text="나랏말로 기능 만들기" description="빈 Python 파일에서 한 가지 기능 연습하기">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Diagram" class="dev.naratmal.RunHan$Diagram" text="나랏말 실시간 흐름도">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Scenario" class="dev.naratmal.Scenario" text="시나리오로 구현 순서 보기">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Hints" class="dev.naratmal.Hints" text="나랏말 단계별 힌트">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="Naratmal.Compare" class="dev.naratmal.Compare" text="한글과 파이썬 나란히 보기">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
